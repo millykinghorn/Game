@@ -1,4 +1,4 @@
-// Game loop: auto-run, tap left/right to change lane, bumps, timer, ending.
+// Game loop: auto-run, tap left/right to change lane, bump = restart, timer, ending.
 import * as THREE from './three.module.js';
 import { buildWorld, makePerson, makeCharacter2, danceCharacter2, animatePerson, LAYOUT } from './world.js';
 import { LEVEL1, laneX } from './level1.js';
@@ -54,12 +54,12 @@ const obstacles = new Obstacles(scene, LV);
 
 // ---------- state ----------
 const S = {
-  mode: 'title', t: 0, d: 0, lane: 2, x: laneX(2, 0), elapsed: 0, penalty: 0,
-  invuln: 0, knockV: 0, slip: 0, shake: 0, roll: 0, wobble: 0, endT: 0, hits: 0, splashes: 0, slips: 0,
+  mode: 'title', t: 0, d: 0, lane: 2, x: laneX(2, 0), elapsed: 0,
+  shake: 0, roll: 0, wobble: 0, endT: 0, crashT: 0, restarts: 0,
   endShown: false, completeShown: false,
 };
 let best = null;
-try { const v = parseFloat(localStorage.getItem('atb-best-l1')); if (v > 0) best = v; } catch (e) { /* storage unavailable */ }
+try { const v = parseFloat(localStorage.getItem('atb-best-l1-v2')); if (v > 0) best = v; } catch (e) { /* storage unavailable */ }
 
 function fmt(s) {
   const m = Math.floor(s / 60), r = s - m * 60;
@@ -73,8 +73,8 @@ showBest();
 $('level-name').textContent = LV.title; $('level-sub').textContent = LV.subtitle;
 
 function resetRun() {
-  Object.assign(S, { d: params.has('d') ? parseFloat(params.get('d')) : 0, lane: 2, elapsed: 0, penalty: 0, invuln: 0, knockV: 0, slip: 0,
-    shake: 0, roll: 0, wobble: 0, endT: 0, hits: 0, splashes: 0, slips: 0, endShown: false, completeShown: false });
+  Object.assign(S, { d: params.has('d') ? parseFloat(params.get('d')) : 0, lane: 2, elapsed: 0,
+    shake: 0, roll: 0, wobble: 0, endT: 0, crashT: 0, endShown: false, completeShown: false });
   S.x = laneX(2, S.d);
   obstacles.reset();
   $('message').classList.add('hidden');
@@ -83,6 +83,7 @@ function resetRun() {
 
 function start() {
   resetRun();
+  S.restarts = 0;
   S.mode = 'run';
   $('title').classList.add('hidden');
   $('hud').classList.remove('hidden');
@@ -92,7 +93,7 @@ function start() {
 
 // ---------- input ----------
 function step(dir) {
-  if (S.mode !== 'run' || S.slip > 0) return;
+  if (S.mode !== 'run') return;
   const nl = Math.max(0, Math.min(4, S.lane + dir));
   if (nl !== S.lane) { S.lane = nl; }
   else { S.wobble = 0.12 * dir; }        // bump against the edge
@@ -119,29 +120,13 @@ function popup(text, cls = '') {
   $('popups').appendChild(el);
   setTimeout(() => el.remove(), 950);
 }
-let splashTimer = 0;
-function splashScreen() {
-  const el = $('splash'); el.classList.add('on');
-  clearTimeout(splashTimer);
-  splashTimer = setTimeout(() => el.classList.remove('on'), 650);
-}
 function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { /* not supported */ } }
 
+// any bump or puddle: pause for a moment, then start the level again
 function onCollision(c) {
-  if (c.type === 'hit') {
-    S.penalty += LV.hitPenalty; S.hits++;
-    S.knockV = 4.2; S.invuln = 1.0; S.shake = 0.35;
-    popup(`+${LV.hitPenalty}s`); buzz(60);
-  } else if (c.type === 'splash') {
-    S.penalty += LV.hitPenalty; S.splashes++;
-    S.knockV = 2.0; S.invuln = 1.0; S.shake = 0.25;
-    popup(`Splash! +${LV.hitPenalty}s`); splashScreen(); buzz(80);
-  } else if (c.type === 'slip') {
-    S.penalty += LV.slipPenalty; S.slips++;
-    const dir = S.lane === 0 ? 1 : S.lane === 4 ? -1 : (Math.random() < 0.5 ? -1 : 1);
-    S.lane += dir; S.slip = 0.55; S.wobble = 0.35 * dir; S.invuln = 0.4;
-    popup(`Whoa! +${LV.slipPenalty}s`, 'slip'); buzz(30);
-  }
+  S.mode = 'crash'; S.crashT = 1.0; S.shake = 0.35; S.restarts++;
+  popup(c.type === 'slip' ? 'Slipped! Start again' : 'Bumped! Start again', c.type === 'slip' ? 'slip' : '');
+  buzz(80);
 }
 
 // ---------- camera ----------
@@ -167,7 +152,7 @@ function updateCamera(dt) {
     camera.lookAt(lookTarget);
     return;
   }
-  const bob = S.mode === 'run' && S.knockV <= 0 ? Math.sin(S.d * 4.2) * 0.025 : 0;
+  const bob = S.mode === 'run' ? Math.sin(S.d * 4.2) * 0.025 : 0;
   const sh = S.shake > 0 ? S.shake * 0.25 : 0;
   camera.position.set(S.x + (Math.random() - 0.5) * sh, 1.6 + bob + (Math.random() - 0.5) * sh, -S.d);
   lookTarget.set(laneX(2, S.d + 6) * 0.35 + S.x * 0.65, 1.42, -(S.d + 6));
@@ -188,26 +173,27 @@ function update(dt) {
 
   if (S.mode === 'run') {
     S.elapsed += dt;
-    if (S.knockV > 0) { S.d -= S.knockV * dt; S.knockV = Math.max(0, S.knockV - 14 * dt); }
-    else S.d += LV.speed * dt;
-    S.d = Math.max(0, S.d);
-    S.invuln -= dt; S.slip -= dt; S.shake = Math.max(0, S.shake - dt);
+    S.d += LV.speed * dt;
     const tx = laneX(S.lane, S.d);
     const prev = S.x;
-    S.x += (tx - S.x) * (1 - Math.exp(-dt * (S.slip > 0 ? 8 : 14)));
+    S.x += (tx - S.x) * (1 - Math.exp(-dt * 14));
     S.roll += (((S.x - prev) / Math.max(dt, 1e-3)) * 0.035 - S.roll) * (1 - Math.exp(-dt * 10));
     S.wobble *= Math.exp(-dt * 6);
 
-    if (S.invuln <= 0) { const c = obstacles.collide(S.x, S.d); if (c) onCollision(c); }
+    const c = obstacles.collide(S.x, S.d);
+    if (c) onCollision(c);
 
-    $('timer').textContent = fmt(S.elapsed + S.penalty);
+    $('timer').textContent = fmt(S.elapsed);
     $('progress-fill').style.width = `${Math.min(100, (S.d / LV.endD) * 100)}%`;
 
-    if (S.d >= LV.endD) {
+    if (S.mode === 'run' && S.d >= LV.endD) {
       S.mode = 'ending'; S.endT = 0;
       endCamFrom.copy(camera.position); endLookFrom.copy(lookTarget);
       $('tap-hint').classList.add('hidden');
     }
+  } else if (S.mode === 'crash') {
+    S.crashT -= dt; S.shake = Math.max(0, S.shake - dt);
+    if (S.crashT <= 0) { resetRun(); S.mode = 'run'; }
   } else if (S.mode === 'ending' || S.mode === 'done') {
     S.endT += dt;
     if (!S.endShown && S.endT > 1.4) {
@@ -217,15 +203,14 @@ function update(dt) {
     }
     if (!S.completeShown && S.endT > 4.6) {
       S.completeShown = true; S.mode = 'done';
-      const total = S.elapsed + S.penalty;
+      const total = S.elapsed;
       const isBest = (!best || total < best) && !params.has('d');
-      if (isBest && !params.has('d')) { best = total; try { localStorage.setItem('atb-best-l1', String(total)); } catch (e) { /* ignore */ } }
+      if (isBest && !params.has('d')) { best = total; try { localStorage.setItem('atb-best-l1-v2', String(total)); } catch (e) { /* ignore */ } }
       $('final-time').textContent = fmt(total);
-      const bumps = S.hits + S.splashes + S.slips;
-      $('final-detail').textContent = bumps === 0 ? 'Not a single bump. Smooth.' :
-        `${S.hits} bump${S.hits === 1 ? '' : 's'}, ${S.splashes} splash${S.splashes === 1 ? '' : 'es'}, ${S.slips} slip${S.slips === 1 ? '' : 's'}`;
+      $('final-detail').textContent = S.restarts === 0 ? 'First try. Smooth.' :
+        `Made it after ${S.restarts} restart${S.restarts === 1 ? '' : 's'}`;
       showBest();
-      if (isBest && bumps >= 0) $('best-final').textContent = `New best time!`;
+      if (isBest) $('best-final').textContent = `New best time!`;
       $('message').classList.add('hidden');
       $('hud').classList.add('hidden');
       $('complete').classList.remove('hidden');
@@ -267,6 +252,6 @@ window.__game = {
       if (bot && S.mode === 'run') { const m = bot(S, obstacles, laneX); if (m) step(m); }
       update(1 / 60);
     }
-    return { mode: S.mode, d: S.d, hits: S.hits, splashes: S.splashes, slips: S.slips, time: S.elapsed + S.penalty };
+    return { mode: S.mode, d: S.d, restarts: S.restarts, time: S.elapsed };
   },
 };

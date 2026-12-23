@@ -4,9 +4,7 @@
 export const LEVEL1 = {
   title: 'Level 1',
   subtitle: 'Across the Bar',
-  speed: 3.0,          // forward run speed, m/s
-  hitPenalty: 3,       // seconds added when you bump into someone / get splashed
-  slipPenalty: 1,      // seconds added for slipping in a puddle
+  speed: 2.2,          // forward run speed, m/s
   endD: 39.6,          // where the run stops (just before character 2)
   message: "There you are.\n(Your message goes here.)",
 
@@ -21,49 +19,27 @@ export const LEVEL1 = {
     [60, 0.1, 1.0],
   ],
 
-  // Things you can bump into.
-  //  stand:  someone standing in a lane (sways a little)
-  //  walk:   someone stepping back and forth between two lanes
-  //  puddle: spilled drink – you slip sideways
-  //  throw:  someone at the side sloshes a drink across the lanes (watch for the raised glass)
+  // Things that send you back to the start.
+  //  walk:   someone stepping back and forth between two lanes (bigger period = slower)
+  //  puddle: spilled drink on the floor
   //  dance:  a dancer drifting around a lane
   obstacles: [
     // courtyard
-    { type: 'stand', d: 3.6, lane: 1 },
-    { type: 'stand', d: 3.9, lane: 3, drink: true },
-    { type: 'walk', d: 6.3, from: 4, to: 1, period: 3.6 },
-    { type: 'puddle', d: 8.2, lane: 2 },
-    { type: 'stand', d: 9.4, lane: 0 },
-    { type: 'stand', d: 9.6, lane: 4, drink: true },
+    { type: 'walk', d: 5.0, from: 4, to: 1, period: 6.5 },
+    { type: 'puddle', d: 8.4, lane: 2 },
     // doorway squeeze: someone stepping out
-    { type: 'walk', d: 12.9, from: 0, to: 4, period: 2.6 },
+    { type: 'walk', d: 12.9, from: 0, to: 4, period: 5.5 },
     // booths & bar
-    { type: 'stand', d: 16.4, lane: 0 },
-    { type: 'stand', d: 16.6, lane: 4, drink: true },
-    { type: 'throw', d: 19.2, x: -3.0, toward: 1 },
-    { type: 'stand', d: 19.6, lane: 4, drink: true },
-    { type: 'puddle', d: 21.2, lane: 2 },
-    { type: 'stand', d: 22.6, lane: 3 },
-    { type: 'stand', d: 22.8, lane: 4, drink: true },
-    { type: 'stand', d: 22.4, lane: 0 },
-    { type: 'walk', d: 24.6, from: 0, to: 3, period: 3.4 },
-    { type: 'throw', d: 26.6, x: 2.6, toward: -1 },
-    { type: 'stand', d: 26.9, lane: 0 },
-    { type: 'stand', d: 28.4, lane: 1 },
-    { type: 'stand', d: 28.6, lane: 2, drink: true },
-    { type: 'walk', d: 30.6, from: 4, to: 0, period: 4.0 },
-    { type: 'stand', d: 32.2, lane: 0 },
-    { type: 'stand', d: 32.4, lane: 3 },
-    { type: 'stand', d: 32.0, lane: 4, drink: true },
+    { type: 'puddle', d: 16.6, lane: 1 },
+    { type: 'walk', d: 19.6, from: 0, to: 2, period: 6.0 },
+    { type: 'puddle', d: 22.6, lane: 3 },
+    { type: 'walk', d: 25.4, from: 4, to: 2, period: 6.0 },
+    { type: 'puddle', d: 28.2, lane: 1 },
+    { type: 'walk', d: 31.0, from: 4, to: 0, period: 7.5 },
     // dance floor
-    { type: 'dance', d: 34.0, lane: 1 },
-    { type: 'dance', d: 34.3, lane: 4 },
-    { type: 'dance', d: 35.6, lane: 2, range: 0.9 },
-    { type: 'throw', d: 36.2, x: -4.6, toward: 1 },
-    { type: 'dance', d: 37.0, lane: 0 },
-    { type: 'dance', d: 37.2, lane: 3, range: 0.6 },
-    { type: 'dance', d: 38.4, lane: 1, range: 0.8 },
-    { type: 'dance', d: 38.6, lane: 4 },
+    { type: 'dance', d: 34.2, lane: 1, range: 0.6 },
+    { type: 'puddle', d: 35.8, lane: 3 },
+    { type: 'dance', d: 37.8, lane: 2, range: 0.8 },
   ],
 
   // Background crowd (never in the way): [x, d, faceDeg, pose]

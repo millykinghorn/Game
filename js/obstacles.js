@@ -104,7 +104,7 @@ export class Obstacles {
           break;
         }
         case 'dance': {
-          it.x = it.cx + Math.sin(t * 1.3 + it.d) * it.range;
+          it.x = it.cx + Math.sin(t * 0.7 + it.d) * it.range;
           it.mesh.position.x = it.x;
           it.mesh.rotation.y = Math.sin(t * 0.9 + it.d) * 1.2;
           if (near) animatePerson(it.mesh, t, 'dance');
