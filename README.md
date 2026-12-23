@@ -1,11 +1,11 @@
 # Across the Bar
 
-A first-person runner for iPad. Level 1: get from the street, through the courtyard and the bar, to her at the DJ booth, dodging people, puddles and flying drinks. Works offline once it's been added to the Home Screen.
+A first-person runner for iPad. Level 1: get from the street, through the courtyard and the bar, to her at the DJ booth, dodging moving people and spilled drinks. Works offline once it's been added to the Home Screen.
 
 ## How to play
 - You run forward automatically.
 - Tap the **left** or **right** half of the screen to step one lane over.
-- Bumping into someone or getting splashed adds **3 s**; slipping in a puddle adds **1 s**.
+- Bumping into someone or stepping in a spilled drink restarts the level.
 - On a laptop: ← / → (or A / D).
 
 ## Put it on GitHub Pages
@@ -27,7 +27,7 @@ After uploading new files, open the game once while online; it fetches the lates
 ## Where things live
 | File | What it does |
 |---|---|
-| `js/level1.js` | **Level design:** speed, penalties, lanes, every obstacle, the background crowd and the ending message. Most tweaks happen here. |
+| `js/level1.js` | **Level design:** speed, lanes, every obstacle, the background crowd and the ending message. Most tweaks happen here. |
 | `js/world.js` | Builds the courtyard and bar, the people, and her (`makeCharacter2`). |
 | `js/obstacles.js` | How obstacles move, throw drinks and collide. |
 | `js/main.js` | Game loop, tapping, camera, timer and ending. |
