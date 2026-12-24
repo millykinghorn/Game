@@ -55,6 +55,7 @@ try { const v = parseInt(localStorage.getItem('atb-goals-l3'), 10); if (v >= 0) 
 function showBest() {
   const txt = best !== null ? `Best: ${best} / ${KICKS}` : '';
   $('best-title').textContent = txt; $('best-final').textContent = txt;
+  for (const id of ['skip', 'next']) $(id).classList.toggle('hidden', !(best >= TO_WIN));   // level 4 opens once you've won
 }
 function showMarks() {
   $('kicks').replaceChildren(...Array.from({ length: KICKS }, (_, i) => {

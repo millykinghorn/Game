@@ -70,6 +70,12 @@ html, body {
 #kicks .todo { border: 3px solid rgba(255,246,232,.35); }
 #kicks .miss { color: #ff6b6b; }
 
+/* Level 4 */
+#clock { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; padding: 4px 16px; border-radius: 999px; background: var(--panel); }
+#clock.hurry { color: #ff6b6b; }
+.recipe { margin: 0 auto 14px; padding-left: 1.4em; width: fit-content; text-align: left; font-size: 19px; font-weight: 700; line-height: 1.6; }
+.recipe em { color: var(--warm); font-size: 15px; }
+
 /* Screens */
 .screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; background: radial-gradient(ellipse at center, rgba(26,16,32,.35), rgba(10,6,14,.75)); }
 .card {

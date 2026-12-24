@@ -67,4 +67,11 @@ export function chime() {
   tone(master, 'sine', 880, 880, ctx.currentTime, 0.12, 0.3);
   tone(master, 'sine', 1320, 1320, ctx.currentTime + 0.08, 0.22, 0.3);
 }
+export function sizzle() {
+  if (!ctx) return;
+  const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), at = ctx.currentTime;
+  s.buffer = noise; s.loop = true; f.type = 'highpass'; f.frequency.value = 4500;
+  g.gain.setValueAtTime(0.25, at); g.gain.exponentialRampToValueAtTime(0.001, at + 1.4);
+  s.connect(f); f.connect(g); g.connect(master); s.start(at); s.stop(at + 1.4);
+}
 export function thud() { if (ctx) tone(master, 'triangle', 180, 50, ctx.currentTime, 0.3, 0.7); }

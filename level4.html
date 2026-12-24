@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Across the Bar: Level 4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud" class="hidden"><div id="clock"></div><div id="kicks"></div></div>
+  <div id="popups"></div>
+  <div id="hint" class="hidden"></div>
+
+  <!-- title -->
+  <div id="title" class="screen">
+    <div class="card fade-in" id="story">
+      <p class="story">Now there's no denying you're both fully hooked,<br>To secure wifey status you've now got to cook!</p>
+      <button id="continue">Continue</button>
+    </div>
+    <div class="card fade-in hidden" id="intro">
+      <p class="eyebrow">Level 4</p>
+      <h1>The Omelette</h1>
+      <ol class="recipe">
+        <li>🧈 Butter <em>melt for 5 seconds</em></li>
+        <li>🧅 Onions and 🫑 bell pepper</li>
+        <li>🥚 Eggs <em>whisk them first</em></li>
+        <li>🧀 Cheese <em>melt for 5 seconds</em></li>
+        <li>🧂 Salt &amp; pepper</li>
+      </ol>
+      <p>Remember the order! Drag each bowl to the pan, and rub the egg bowl to whisk. You have 35 seconds, and mistakes cost 3.</p>
+      <p class="best" id="best-title"></p>
+      <button id="start">Start cooking</button>
+      <a class="card-link" href="level3.html">Back to level 3</a>
+    </div>
+  </div>
+
+  <!-- result -->
+  <div id="complete" class="screen hidden">
+    <div class="card">
+      <h1 id="head"></h1>
+      <p id="text"></p>
+      <p class="best" id="best-final"></p>
+      <button id="again">Cook again</button>
+      <a class="card-link" href="index.html">Back to level 1</a>
+    </div>
+  </div>
+
+  <button id="mute" type="button">🔊</button>
+  <script type="module" src="js/level4.js"></script>
+</body>
+</html>
