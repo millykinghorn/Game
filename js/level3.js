@@ -10,8 +10,10 @@ const KICKS = 5, TO_WIN = 3;
 const KEEPER = {
   range: 2.3,                                   // how far each side of the middle he wanders, in metres
   pace: 1.3, paceUp: 0.4,                       // how quickly he wanders, and how much quicker after each kick
-  react: 0.16, run: 1.5, dive: 2.0,             // seconds before he dives, metres a second, how far he leans (radians)
+  react: 0.16, run: 1.5, dive: 1.0,             // seconds before he dives, metres a second, how far he leans (radians)
 };
+
+const HEADACHE = { after: 2, blur: 3, sway: 0.3, tilt: 0.045 };   // goals before it hits; blur in pixels, sway in metres, tilt in radians
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -45,8 +47,8 @@ const dots = Array.from({ length: 9 }, (_, i) => {
 });
 
 // ---------- state ----------
-// intro → aim → flight → after → (next kick) aim ... → done
-const S = { mode: 'intro', t: 0, phase: 0, kick: 0, goals: 0, marks: [], shot: null, ft: 0, wait: 0, kx: 0, lean: 0, cheer: 0 };
+// intro → aim → flight → after → (next kick) aim ... → done; the headache pop-up is a pause before the next kick
+const S = { mode: 'intro', t: 0, phase: 0, kick: 0, goals: 0, marks: [], shot: null, ft: 0, wait: 0, kx: 0, lean: 0, cheer: 0, ache: false, haze: 0 };
 const vel = new THREE.Vector3();
 let drag = null, best = null;
 try { const v = parseInt(localStorage.getItem('atb-goals-l3'), 10); if (v >= 0) best = v; } catch (e) { /* storage unavailable */ }
@@ -69,13 +71,17 @@ function placeBall() {
 }
 function start() {
   sound.unlock();
-  Object.assign(S, { kick: 0, goals: 0, marks: [], cheer: 0 });
+  Object.assign(S, { kick: 0, goals: 0, marks: [], cheer: 0, ache: false });
   $('title').classList.add('hidden'); $('complete').classList.add('hidden');
   $('hud').classList.remove('hidden'); $('hint').classList.remove('hidden');
   showMarks(); placeBall();
 }
+function headache() {
+  S.mode = 'headache'; S.ache = true;
+  $('headache').classList.remove('hidden');
+}
 function finish() {
-  S.mode = 'done';
+  S.mode = 'done'; S.ache = false;
   const win = S.goals >= TO_WIN, record = best === null || S.goals > best;
   if (record) { best = S.goals; try { localStorage.setItem('atb-goals-l3', String(best)); } catch (e) { /* ignore */ } }
   $('head').textContent = win ? 'What a shootout!' : 'Still hungover';
@@ -149,6 +155,7 @@ function advanceTitle() {
 }
 $('title').addEventListener('click', (e) => { if (!e.target.closest('a')) advanceTitle(); });
 $('again').addEventListener('click', start);
+$('carry-on').addEventListener('click', () => { $('headache').classList.add('hidden'); placeBall(); });
 function showMute(m) { $('mute').textContent = m ? '🔇' : '🔊'; $('mute').setAttribute('aria-label', m ? 'Turn sound on' : 'Turn sound off'); }
 showMute(sound.isMuted());
 $('mute').addEventListener('click', () => { showMute(sound.toggleMute()); $('mute').blur(); });
@@ -208,7 +215,7 @@ const spot = new THREE.Vector3();
 function update(dt) {
   S.t += dt;
   updateKeeper(dt); updateBall(dt);
-  if (S.mode === 'after' && (S.wait -= dt) <= 0) { if (S.kick >= KICKS) finish(); else placeBall(); }
+  if (S.mode === 'after' && (S.wait -= dt) <= 0) { if (S.kick >= KICKS) finish(); else if (S.goals >= HEADACHE.after && !S.ache) headache(); else placeBall(); }
 
   const shot = S.mode === 'aim' && drag ? drag.shot : null;
   dots.forEach((m, i) => {
@@ -221,10 +228,14 @@ function update(dt) {
   danceCharacter2(her, S.t);
   if (S.cheer === 0) { const [l, r] = her.userData.arms; l.rotation.set(0, 0, -0.15); r.rotation.set(0, 0, 0.15); }
 
-  // a gentle sway for the hangover
-  camera.position.set(Math.sin(S.t * 0.7) * 0.1, 1.75 + Math.sin(S.t * 1.1) * 0.04, 5.2);
+  // a gentle sway for the hangover, much worse (and blurry) once the headache hits
+  S.haze += ((S.ache ? 1 : 0) - S.haze) * (1 - Math.exp(-dt * 2));
+  const blur = S.haze * HEADACHE.blur * (0.75 + 0.25 * Math.sin(S.t * 1.7));
+  renderer.domElement.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : '';
+  renderer.domElement.style.transform = blur > 0.05 ? 'scale(1.03)' : '';   // keeps the soft edges off screen
+  camera.position.set(Math.sin(S.t * 0.7) * 0.1 + Math.sin(S.t * 1.2) * HEADACHE.sway * S.haze, 1.75 + Math.sin(S.t * 1.1) * 0.04, 5.2);
   camera.lookAt(0, 0.45, -GOAL.d);
-  camera.rotateZ(Math.sin(S.t * 0.5) * 0.012);
+  camera.rotateZ(Math.sin(S.t * 0.5) * 0.012 + Math.sin(S.t * 0.9) * HEADACHE.tilt * S.haze);
 }
 
 function resize() {
@@ -246,7 +257,7 @@ if (!params.has('test')) requestAnimationFrame(frame);
 
 // handle for automated testing, as in main.js
 window.__level3 = {
-  S, GOAL, start, aim, shoot, renderer,
+  S, GOAL, KEEPER, start, aim, shoot, renderer,
   render() { renderer.render(scene, camera); },
   sim(seconds) { for (let i = 0; i < Math.round(seconds * 60); i++) update(1 / 60); return { ...S }; },
 };
