@@ -1,6 +1,7 @@
 // Level 2: split the G. Hold to drink, let go to stop.
 import * as THREE from './three.module.js';
-import { makeCharacter2, makePerson, animatePerson, box, mat } from './world.js';
+import { makeCharacter2, animatePerson } from './world.js';
+import { buildGarden } from './garden.js';
 import { Pint, HEIGHT } from './pint.js';
 
 const START = 0.12, TARGET = 0.46, TOLERANCE = 0.018; // depths down the glass: 0 = rim, 1 = base
@@ -14,36 +15,9 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 $('game').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#8fd3f7');
-scene.fog = new THREE.Fog('#bfe6fa', 14, 40);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 60);
 
-// ---------- the beer garden ----------
-scene.add(new THREE.HemisphereLight('#dff3ff', '#8a9a5a', 1.6));
-const sun = new THREE.DirectionalLight('#fff0cf', 2.4); sun.position.set(6, 9, -5); scene.add(sun);
-box(scene, -25, 25, -0.1, 0, -25, 25, mat('#86b85a'));
-box(scene, -3.2, 3, 0, 0.012, -4, 6, mat('#d9c6a3'));
-for (let d = -12; d < 14; d += 0.42) box(scene, -7.1, -7, 0, 1.7, d, d + 0.36, mat(['#3fe0d0', '#22bfb0'][Math.round(d / 0.42) & 1]));
-for (let i = 0; i < 9; i++) {
-  const tree = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5 + (i % 3) * 0.4, 0), mat(['#4f8a3a', '#5a9a3a', '#6aa84a'][i % 3]));
-  tree.position.set(-9.5 - (i % 2), 2.1, -11 + i * 2.8); scene.add(tree);
-}
-const crowd = [];
-const wood = mat('#b48a5a');
-for (const [x, d, top] of [[-4.6, 3.3, '#ef476f'], [-5, -2.7, '#ffd166'], [-4.4, -6.6, '#ff9f43']]) {
-  box(scene, x - 0.5, x + 0.5, 0.7, 0.78, d - 0.9, d + 0.9, wood);
-  box(scene, x - 0.06, x + 0.06, 0, 0.7, d - 0.6, d + 0.6, wood);
-  box(scene, x - 0.02, x + 0.02, 0.7, 2.4, d - 0.02, d + 0.02, mat('#eeeeee'));
-  const shade = new THREE.Mesh(new THREE.ConeGeometry(1.4, 0.5, 8), mat(top)); shade.position.set(x, 2.45, -d); scene.add(shade);
-  for (const [dx, dd, turn] of [[-0.9, 0.4, -1.6], [0.2, 1.3, 0.2], [0.1, -1.4, 3]]) {
-    const p = makePerson(); p.position.set(x + dx, 0, -(d + dd)); p.rotation.y = turn; scene.add(p); crowd.push(p);
-  }
-}
-const flags = ['#d62828', '#ff9f1c', '#ffe14d', '#2a9d5f', '#3a86ff', '#8e4fc9'];
-for (let i = 0; i < 40; i++) {
-  const f = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.28, 3), mat(flags[i % 6]));
-  f.position.set(-3.4, 2.75 - Math.sin((i % 10) / 10 * Math.PI) * 0.3, -8 + i * 0.4); f.rotation.x = Math.PI; scene.add(f);
-}
+const crowd = buildGarden(scene);
 
 // ---------- her, holding the pint ----------
 const her = makeCharacter2(); scene.add(her);
@@ -190,7 +164,7 @@ if (!params.has('test')) requestAnimationFrame(frame);
 
 // handle for automated testing, as in main.js
 window.__level2 = {
-  S, TARGET, TOLERANCE, hold, letGo,
+  S, TARGET, TOLERANCE, hold, letGo, renderer,
   render() { renderer.render(scene, camera); },
   sim(seconds) { for (let i = 0; i < Math.round(seconds * 60); i++) update(1 / 60); return { ...S }; },
 };

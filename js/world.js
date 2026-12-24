@@ -33,7 +33,7 @@ export function box(parent, x0, x1, y0, y1, d0, d1, material) {
   return m;
 }
 
-function canvasTex(w, h, draw, repeat) {
+export function canvasTex(w, h, draw, repeat) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
@@ -92,7 +92,7 @@ function windowTex() {
     g.fillStyle = '#222'; g.font = 'bold 22px sans-serif'; g.fillText('DUMPLINGS', 28, 170);
   });
 }
-function woodTex(c1, c2) {
+export function woodTex(c1, c2) {
   return canvasTex(128, 128, (g, w, h) => {
     g.fillStyle = c1; g.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 16) { g.fillStyle = c2; g.fillRect(0, y, w, 2); }
@@ -279,7 +279,7 @@ function place(parent, obj, x, d, faceDeg = 0) {
 }
 
 // ---------- festoon lights ----------
-function festoon(parent, strands, colours) {
+export function festoon(parent, strands, colours) {
   const pts = [];
   for (const [a, b, sag, n] of strands) {
     for (let i = 0; i <= n; i++) {
