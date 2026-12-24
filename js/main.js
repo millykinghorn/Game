@@ -100,16 +100,21 @@ function step(dir) {
 }
 window.addEventListener('pointerdown', (e) => {
   if (e.target.closest('button')) return;
-  if (S.mode === 'title') return start();
   if (S.mode === 'run') { e.preventDefault(); step(e.clientX < window.innerWidth / 2 ? -1 : 1); }
 }, { passive: false });
 window.addEventListener('keydown', (e) => {
   if (e.repeat) return;
   if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') step(-1);
   else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') step(1);
-  else if ((e.key === ' ' || e.key === 'Enter') && S.mode === 'title') start();
+  else if ((e.key === ' ' || e.key === 'Enter') && S.mode === 'title') { e.preventDefault(); advanceTitle(); }
 });
-$('start').addEventListener('click', start);
+// opening screens: the story first, then the game introduction
+function advanceTitle() {
+  if ($('intro').classList.contains('hidden')) {
+    $('story').classList.add('hidden'); $('intro').classList.remove('hidden');
+  } else start();
+}
+$('title').addEventListener('click', advanceTitle);
 $('retry').addEventListener('click', start);
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
