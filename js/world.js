@@ -177,19 +177,27 @@ function haloTex() {
   });
 }
 
-export function makeCharacter2() {
+// hair, shirt and jeans are colours; leave shirt and jeans out for the patterned shirt and long white skirt
+export function makeCharacter2({ hair = '#5a3825', shirt = null, jeans = null } = {}) {
   const p = new THREE.Group();
   const body = new THREE.Group(); p.add(body);   // everything that dances
   const lift = { emissive: '#fff2d6', emissiveIntensity: 0.06 };       // slight inner glow
-  const skinM = mat('#e8b896', lift), hairM = mat('#5a3825', lift);
-  const shirtM = mat('#ffffff', { map: shirtTex(), emissive: '#ffffff', emissiveIntensity: 0.35, emissiveMap: null });
-  shirtM.emissiveMap = shirtM.map;  // shirt glows in its own colours instead of washing out
-  const collarM = mat('#141018', lift);
+  const skinM = mat('#e8b896', lift), hairM = mat(hair, lift);
+  const shirtM = shirt ? mat(shirt, lift) : mat('#ffffff', { map: shirtTex(), emissive: '#ffffff', emissiveIntensity: 0.35, emissiveMap: null });
+  if (!shirt) shirtM.emissiveMap = shirtM.map;  // shirt glows in its own colours instead of washing out
+  const collarM = mat(shirt ? '#ffffff' : '#141018', lift);
   const skirtM = mat('#fbf8f2', { emissive: '#fff6e6', emissiveIntensity: 0.22 });
 
-  // long white skirt, flared, down to the ankles
-  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.36, 0.86, 12), skirtM);
-  skirt.position.y = 0.5; body.add(skirt);
+  if (jeans) {
+    const jeansM = mat(jeans, lift);
+    const hips = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.16, 10), jeansM); hips.position.y = 0.87; body.add(hips);
+    for (const side of [-1, 1]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.78, 0.18), jeansM); leg.position.set(side * 0.095, 0.45, 0); body.add(leg);
+    }
+  } else {                                        // long white skirt, flared, down to the ankles
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.36, 0.86, 12), skirtM);
+    skirt.position.y = 0.5; body.add(skirt);
+  }
   for (const side of [-1, 1]) {                                           // shoes peeking out
     const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, 0.2), mat('#f2f2f2', lift));
     shoe.position.set(side * 0.09, 0.035, -0.03); body.add(shoe);

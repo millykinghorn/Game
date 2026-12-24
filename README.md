@@ -10,6 +10,7 @@ A first-person runner for iPad. Level 1: get from the street, through the courty
 - On a laptop: ← / → (or A / D).
 - The speaker button, top right, turns the sound off and on.
 - Level 2: hold to drink, let go to stop, and try to split the G in as few pints as you can. After finishing level 1 once, you can go straight there from the title screen.
+- Level 3: pull back and let go to take a penalty, or swipe towards the goal. Score 3 out of 5 to win. It opens once you've split the G.
 
 ## Put it on GitHub Pages
 1. Create a new repository on your personal GitHub account (e.g. `across-the-bar`).
@@ -37,6 +38,9 @@ After uploading new files, open the game once while online; it fetches the lates
 | `js/sound.js` | Music and sound effects, all generated in code. |
 | `js/main.js` | Game loop, tapping, camera, score and ending. |
 | `level2.html`, `js/level2.js` | Level 2: split the G. The camera, rules and her holding the pint. |
+| `level3.html`, `js/level3.js` | Level 3: penalties. Aiming, the keeper (`KEEPER`) and how many goals you need (`TO_WIN`). |
+| `js/stadium.js` | The pitch, goal, crowd and ball in level 3. |
+| `js/celebrate.js` | The floating hearts after a win. |
 | `js/garden.js` | The pub garden in level 2. |
 | `js/pint.js` | The pint glass, its label and the drink inside. |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline support and the Home Screen icon. |

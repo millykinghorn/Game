@@ -33,7 +33,7 @@ function flowers(x, y, d, r, n) {
     petals.push([x + Math.cos(a) * s, y + up * r * 0.75, -d + Math.sin(a) * s, r * 0.24, r * 0.24, cols[i % cols.length]]);
   }
 }
-function drawTogether(scene, geometry, spots) {          // spots: [x, y, z, width, height, colour]
+export function drawTogether(scene, geometry, spots) {          // spots: [x, y, z, width, height, colour]
   const inst = new THREE.InstancedMesh(geometry, mat('#ffffff'), spots.length);
   const m = new THREE.Matrix4(), c = new THREE.Color();
   spots.forEach(([x, y, z, w, h, col], i) => { inst.setMatrixAt(i, m.makeScale(w, h, w).setPosition(x, y, z)); inst.setColorAt(i, c.set(col)); });

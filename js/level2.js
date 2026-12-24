@@ -3,6 +3,7 @@ import * as THREE from './three.module.js';
 import { makeCharacter2, animatePerson } from './world.js';
 import { buildGarden } from './garden.js';
 import { Pint, HEIGHT } from './pint.js';
+import { celebrate } from './celebrate.js';
 
 const START = 0.12, TARGET = 0.46, TOLERANCE = 0.018; // depths down the glass: 0 = rim, 1 = base
 const $ = (id) => document.getElementById(id);
@@ -54,6 +55,7 @@ try { const v = parseInt(localStorage.getItem('atb-pints-l2'), 10); if (v > 0) b
 function showBest() {
   const txt = best ? `Best: ${best} pint${best === 1 ? '' : 's'}` : '';
   $('best-title').textContent = txt; $('best-final').textContent = txt;
+  for (const id of ['skip', 'next']) $(id).classList.toggle('hidden', !best);   // level 3 opens once you've split the G
 }
 
 function pour() {
@@ -75,16 +77,6 @@ function result() {
   }
   showBest();
   $('complete').classList.remove('hidden');
-}
-
-function celebrate() {
-  for (let i = 0; i < 24; i++) {
-    const el = document.createElement('span');
-    el.className = 'float-heart'; el.textContent = '♥';
-    el.style.left = `${(i * 37 + 10) % 100}%`; el.style.fontSize = `${24 + (i % 4) * 12}px`; el.style.animationDelay = `${i * 0.12}s`;
-    $('popups').appendChild(el);
-    setTimeout(() => el.remove(), 7000);
-  }
 }
 
 // ---------- input ----------

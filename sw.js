@@ -1,10 +1,11 @@
 // Service worker: keeps a copy of every game file so it plays offline.
 // Online: always fetch the newest version (and refresh the copy).
 // Offline: serve the saved copy.
-const CACHE = 'across-the-bar-v9';
+const CACHE = 'across-the-bar-v10';
 const FILES = [
   './', './index.html', './style.css', './manifest.webmanifest',
-  './js/main.js', './js/world.js', './js/level1.js', './js/obstacles.js', './js/hearts.js', './js/sound.js', './js/three.module.js', './level2.html', './js/level2.js', './js/pint.js', './js/garden.js',
+  './js/main.js', './js/world.js', './js/level1.js', './js/obstacles.js', './js/hearts.js', './js/sound.js', './js/three.module.js', './level2.html', './js/level2.js', './js/pint.js', './js/garden.js', './js/celebrate.js',
+  './level3.html', './js/level3.js', './js/stadium.js',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
 ];
 

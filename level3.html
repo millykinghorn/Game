@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Across the Bar: Level 3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud" class="hidden"><div id="kicks"></div></div>
+  <div id="popups"></div>
+  <div id="hint" class="top hidden">Pull back and let go to shoot</div>
+
+  <!-- title -->
+  <div id="title" class="screen">
+    <div class="card fade-in" id="story">
+      <p class="story" style="font-size: 19px">So you've had lots of fun, but now it's time to rally,<br>Despite a raging hangover, you must watch some footy with the girlie</p>
+      <button id="continue">Continue</button>
+    </div>
+    <div class="card fade-in hidden" id="intro">
+      <p class="eyebrow">Level 3</p>
+      <h1>Penalties</h1>
+      <p>Pull back and let go to shoot, or swipe towards the goal. A longer pull goes higher and faster. Score 3 out of 5 to win.</p>
+      <p class="best" id="best-title"></p>
+      <button id="start">Tap to start</button>
+      <a class="card-link" href="level2.html">Back to level 2</a>
+    </div>
+  </div>
+
+  <!-- result -->
+  <div id="complete" class="screen hidden">
+    <div class="card">
+      <h1 id="head"></h1>
+      <p id="text"></p>
+      <p class="best" id="best-final"></p>
+      <button id="again">Play again</button>
+      <a class="card-link" href="index.html">Back to level 1</a>
+    </div>
+  </div>
+
+  <button id="mute" type="button">🔊</button>
+  <script type="module" src="js/level3.js"></script>
+</body>
+</html>
