@@ -1,11 +1,11 @@
 # Across the Bar
 
-A first-person runner for iPad. Level 1: get from the street, through the courtyard and the bar, to her at the DJ booth, dodging moving people, spilled drinks and flying drinks. Works offline once it's been added to the Home Screen.
+A first-person runner for iPad. Level 1: get from the street, through the courtyard and the bar, to her at the DJ booth, dodging moving people and spilled drinks. Works offline once it's been added to the Home Screen.
 
 ## How to play
 - You run forward automatically.
 - Tap the **left** or **right** half of the screen to step one lane over.
-- Bumping into someone getting splashed or stepping in a spilled drink restarts the level.
+- Bumping into someone or stepping in a spilled drink restarts the level.
 - On a laptop: ← / → (or A / D).
 
 ## Put it on GitHub Pages

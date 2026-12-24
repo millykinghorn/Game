@@ -1,7 +1,7 @@
 // Service worker: keeps a copy of every game file so it plays offline.
 // Online: always fetch the newest version (and refresh the copy).
 // Offline: serve the saved copy.
-const CACHE = 'across-the-bar-v3';
+const CACHE = 'across-the-bar-v4';
 const FILES = [
   './', './index.html', './style.css', './manifest.webmanifest',
   './js/main.js', './js/world.js', './js/level1.js', './js/obstacles.js', './js/three.module.js',
