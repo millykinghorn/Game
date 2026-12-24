@@ -3,7 +3,7 @@ import * as THREE from './three.module.js';
 import { box, mat, canvasTex } from './world.js';
 import { drawTogether } from './garden.js';
 
-export const GOAL = { d: 11, half: 2.88, height: 2.44, post: 0.06 };
+export const GOAL = { d: 11, half: 3.66, height: 2.44, post: 0.06 };
 export const BALL = 0.16;                        // radius; a bit bigger than life so it's easy to see
 
 function net(scene) {
