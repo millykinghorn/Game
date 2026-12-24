@@ -10,7 +10,7 @@ const KICKS = 5, TO_WIN = 3;
 const KEEPER = {
   range: 2.3,                                   // how far each side of the middle he wanders, in metres
   pace: 1.3, paceUp: 0.4,                       // how quickly he wanders, and how much quicker after each kick
-  react: 0.22, run: 1.5, dive: 1.5,             // seconds before he dives, metres a second, how far he leans (radians)
+  react: 0.16, run: 1.5, dive: 2.0,             // seconds before he dives, metres a second, how far he leans (radians)
 };
 
 const $ = (id) => document.getElementById(id);
