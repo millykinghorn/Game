@@ -78,7 +78,7 @@ function finish() {
   S.mode = 'done';
   const win = S.goals >= TO_WIN, record = best === null || S.goals > best;
   if (record) { best = S.goals; try { localStorage.setItem('atb-goals-l3', String(best)); } catch (e) { /* ignore */ } }
-  $('head').textContent = win ? 'What a rally!' : 'Still hungover';
+  $('head').textContent = win ? 'What a shootout!' : 'Still hungover';
   $('text').textContent = `You scored ${S.goals} out of ${KICKS}.${win ? '' : ` Score ${TO_WIN} to win.`}`;
   showBest();
   $('hud').classList.add('hidden'); $('complete').classList.remove('hidden');
