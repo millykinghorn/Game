@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Across the Bar: Level 2</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #panel { position: fixed; left: 16px; bottom: 16px; max-width: 300px; padding: 18px 20px; }
+  #panel h1 { font-size: 30px; margin: 0 0 8px; }
+  #panel a { display: block; margin-top: 12px; color: var(--muted); }
+  @media (orientation: portrait) { #panel { right: 16px; max-width: none; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel" class="card">
+  <h1 id="head">Split the G</h1>
+  <p id="text">You've made it to the date! Now time to say Yipeeee! The sun is shining, you've got a pint in hand, the big question is... Can you split the G?</p>
+  <p>Hold to drink, let go to stop.</p>
+  <button id="again" class="hidden">Pour another</button>
+  <a href="index.html">Back to level 1</a>
+</div>
+<script src="js/level2.js"></script>
+</body>
+</html>
