@@ -6,7 +6,7 @@ export const LEVEL1 = {
   subtitle: 'Across the Bar',
   speed: 2.2,          // forward run speed, m/s
   endD: 39.6,          // where the run stops (just before character 2)
-  message: "There you are.\n(Your message goes here.)",
+  message: "Hey, I like your top. Did you enjoy the game earlier?",
 
   // Lane guide along the run: [d, centre x, lane spacing].
   // Wide in the courtyard, squeezes for the doorway, opens up inside.
@@ -22,6 +22,7 @@ export const LEVEL1 = {
   // Things that send you back to the start.
   //  walk:   someone stepping back and forth between two lanes (bigger period = slower)
   //  puddle: spilled drink on the floor
+  //  throw:  someone at the side sloshes a drink across the lanes (watch for the raised glass)
   //  dance:  a dancer drifting around a lane
   obstacles: [
     // courtyard
@@ -31,15 +32,19 @@ export const LEVEL1 = {
     { type: 'walk', d: 12.9, from: 0, to: 4, period: 5.5 },
     // booths & bar
     { type: 'puddle', d: 16.6, lane: 1 },
+    { type: 'throw', d: 18.1, x: -3.0, toward: 1 },
     { type: 'walk', d: 19.6, from: 0, to: 2, period: 6.0 },
     { type: 'puddle', d: 22.6, lane: 3 },
+    { type: 'throw', d: 24.0, x: 2.6, toward: -1 },
     { type: 'walk', d: 25.4, from: 4, to: 2, period: 6.0 },
     { type: 'puddle', d: 28.2, lane: 1 },
     { type: 'walk', d: 31.0, from: 4, to: 0, period: 7.5 },
+    { type: 'throw', d: 32.6, x: 2.6, toward: -1 },
     // dance floor
     { type: 'dance', d: 34.2, lane: 1, range: 0.6 },
     { type: 'puddle', d: 35.8, lane: 3 },
     { type: 'dance', d: 37.8, lane: 2, range: 0.8 },
+    { type: 'dance', d: 39.0, lane: 3, range: 0.7 },
   ],
 
   // Background crowd (never in the way): [x, d, faceDeg, pose]

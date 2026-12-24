@@ -125,7 +125,7 @@ function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e
 // any bump or puddle: pause for a moment, then start the level again
 function onCollision(c) {
   S.mode = 'crash'; S.crashT = 1.0; S.shake = 0.35; S.restarts++;
-  popup(c.type === 'slip' ? 'Slipped! Start again' : 'Bumped! Start again', c.type === 'slip' ? 'slip' : '');
+  popup(`${{ slip: 'Slipped', splash: 'Splash', hit: 'Bumped' }[c.type]}! Start again`, c.type === 'slip' ? 'slip' : '');
   buzz(80);
 }
 
