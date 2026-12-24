@@ -1,8 +1,10 @@
-// Game loop: auto-run, tap left/right to change lane, bump = restart, timer, ending.
+// Game loop: auto-run, tap left/right to change lane, collect hearts, bump = restart, ending.
 import * as THREE from './three.module.js';
 import { buildWorld, makePerson, makeCharacter2, danceCharacter2, animatePerson, LAYOUT } from './world.js';
 import { LEVEL1, laneX } from './level1.js';
 import { Obstacles } from './obstacles.js';
+import { Hearts } from './hearts.js';
+import * as sound from './sound.js';
 
 const LV = LEVEL1;
 const $ = (id) => document.getElementById(id);
@@ -51,6 +53,7 @@ const pool = new THREE.Mesh(new THREE.CircleGeometry(0.9, 20), new THREE.MeshBas
 pool.rotation.x = -Math.PI / 2; pool.position.set(LAYOUT.char2.x, 0.03, -LAYOUT.char2.d); scene.add(pool);
 
 const obstacles = new Obstacles(scene, LV);
+const hearts = new Hearts(scene, LV.hearts);
 
 // ---------- state ----------
 const S = {
@@ -58,16 +61,19 @@ const S = {
   shake: 0, roll: 0, wobble: 0, endT: 0, crashT: 0, restarts: 0,
   endShown: false, completeShown: false,
 };
-let best = null;
-try { const v = parseFloat(localStorage.getItem('atb-best-l1-v2')); if (v > 0) best = v; } catch (e) { /* storage unavailable */ }
+let best = null;                 // most hearts in a finished run; null = never finished
+let finishedBefore = false;
+try {
+  const v = parseInt(localStorage.getItem('atb-hearts-l1'), 10);
+  if (v >= 0) best = v;
+  finishedBefore = best !== null || !!localStorage.getItem('atb-best-l1-v2');   // -v2: old best time
+} catch (e) { /* storage unavailable */ }
 
-function fmt(s) {
-  const m = Math.floor(s / 60), r = s - m * 60;
-  return `${m}:${r < 10 ? '0' : ''}${r.toFixed(1)}`;
-}
+const score = (n) => `♥ ${n} / ${hearts.total}`;
 function showBest() {
-  const txt = best ? `Best time: ${fmt(best)}` : '';
+  const txt = best !== null ? `Best: ${score(best)}` : '';
   $('best-title').textContent = txt; $('best-final').textContent = txt;
+  $('skip').classList.toggle('hidden', !finishedBefore);
 }
 showBest();
 $('level-name').textContent = LV.title; $('level-sub').textContent = LV.subtitle;
@@ -77,11 +83,14 @@ function resetRun() {
     shake: 0, roll: 0, wobble: 0, endT: 0, crashT: 0, endShown: false, completeShown: false });
   S.x = laneX(2, S.d);
   obstacles.reset();
+  hearts.reset();
+  $('hearts').textContent = score(0);
   $('message').classList.add('hidden');
   $('complete').classList.add('hidden');
 }
 
 function start() {
+  sound.unlock();
   resetRun();
   S.restarts = 0;
   S.mode = 'run';
@@ -92,8 +101,10 @@ function start() {
 }
 
 // ---------- input ----------
+// matches the "turn your iPad" screen in style.css; the game waits while it's showing
+const portrait = window.matchMedia('(orientation: portrait) and (max-width: 1100px)');
 function step(dir) {
-  if (S.mode !== 'run') return;
+  if (S.mode !== 'run' || portrait.matches) return;
   const nl = Math.max(0, Math.min(4, S.lane + dir));
   if (nl !== S.lane) { S.lane = nl; }
   else { S.wobble = 0.12 * dir; }        // bump against the edge
@@ -114,8 +125,11 @@ function advanceTitle() {
     $('story').classList.add('hidden'); $('intro').classList.remove('hidden');
   } else start();
 }
-$('title').addEventListener('click', advanceTitle);
+$('title').addEventListener('click', (e) => { if (!e.target.closest('a')) advanceTitle(); });
 $('retry').addEventListener('click', start);
+function showMute(m) { $('mute').textContent = m ? '🔇' : '🔊'; $('mute').setAttribute('aria-label', m ? 'Turn sound on' : 'Turn sound off'); }
+showMute(sound.isMuted());
+$('mute').addEventListener('click', () => { showMute(sound.toggleMute()); $('mute').blur(); });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // ---------- feedback ----------
@@ -132,6 +146,7 @@ function onCollision(c) {
   S.mode = 'crash'; S.crashT = 1.0; S.shake = 0.35; S.restarts++;
   popup(`${{ slip: 'Slipped', splash: 'Splash', hit: 'Bumped' }[c.type]}! Start again`, c.type === 'slip' ? 'slip' : '');
   buzz(80);
+  sound.thud();
 }
 
 // ---------- camera ----------
@@ -168,7 +183,11 @@ function updateCamera(dt) {
 // ---------- loop ----------
 const clock = new THREE.Clock();
 function frame() {
-  update(Math.min(clock.getDelta(), 0.05));
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (!portrait.matches) {
+    update(dt);
+    if (S.mode !== 'title') sound.playMusic(S.mode === 'crash' ? 0 : Math.min(1, S.d / LAYOUT.dance.d0));
+  }
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
@@ -187,8 +206,11 @@ function update(dt) {
 
     const c = obstacles.collide(S.x, S.d);
     if (c) onCollision(c);
+    else if (hearts.collect(S.x, S.d)) {
+      $('hearts').textContent = score(hearts.count);
+      popup('♥', 'heart'); sound.chime();
+    }
 
-    $('timer').textContent = fmt(S.elapsed);
     $('progress-fill').style.width = `${Math.min(100, (S.d / LV.endD) * 100)}%`;
 
     if (S.mode === 'run' && S.d >= LV.endD) {
@@ -208,14 +230,14 @@ function update(dt) {
     }
     if (!S.completeShown && S.endT > 4.6) {
       S.completeShown = true; S.mode = 'done';
-      const total = S.elapsed;
-      const isBest = (!best || total < best) && !params.has('d');
-      if (isBest && !params.has('d')) { best = total; try { localStorage.setItem('atb-best-l1-v2', String(total)); } catch (e) { /* ignore */ } }
-      $('final-time').textContent = fmt(total);
+      const total = hearts.count;
+      const isBest = (best === null || total > best) && !params.has('d');
+      if (isBest) { best = total; finishedBefore = true; try { localStorage.setItem('atb-hearts-l1', String(total)); } catch (e) { /* ignore */ } }
+      $('final-score').textContent = score(total);
       $('final-detail').textContent = S.restarts === 0 ? 'First try. Smooth.' :
         `Made it after ${S.restarts} restart${S.restarts === 1 ? '' : 's'}`;
       showBest();
-      if (isBest) $('best-final').textContent = `New best time!`;
+      if (isBest) $('best-final').textContent = total === hearts.total ? 'Every single heart!' : 'New best!';
       $('message').classList.add('hidden');
       $('hud').classList.add('hidden');
       $('complete').classList.remove('hidden');
@@ -223,6 +245,7 @@ function update(dt) {
   }
 
   obstacles.update(dt, S.t, S.mode === 'title' ? 0 : S.d);
+  hearts.update(S.t);
   danceCharacter2(c2, S.t);
   ball.rotation.y += dt * 0.6;
   for (const p of decor) {
@@ -250,13 +273,13 @@ if (!params.has('test')) requestAnimationFrame(frame);
 // handle for automated testing
 // sim(seconds, bot) advances the game in fixed 1/60 s steps; bot(S) may return -1/0/1 each step.
 window.__game = {
-  S, start, step, obstacles, renderer,
+  S, start, step, obstacles, hearts, renderer,
   render() { renderer.render(scene, camera); },
   sim(seconds, bot) {
     for (let i = 0; i < Math.round(seconds * 60); i++) {
-      if (bot && S.mode === 'run') { const m = bot(S, obstacles, laneX); if (m) step(m); }
+      if (bot && S.mode === 'run') { const m = bot(S, obstacles, laneX, hearts); if (m) step(m); }
       update(1 / 60);
     }
-    return { mode: S.mode, d: S.d, restarts: S.restarts, time: S.elapsed };
+    return { mode: S.mode, d: S.d, restarts: S.restarts, hearts: hearts.count, time: S.elapsed };
   },
 };

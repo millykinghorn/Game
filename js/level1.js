@@ -43,6 +43,12 @@ export const LEVEL1 = {
     { type: 'dance', d: 39.0, lane: 3, range: 0.7 },
   ],
 
+  // Hearts to collect: [d, lane]. Each run is scored on how many you pick up.
+  hearts: [
+    [3.2, 4], [6.8, 0], [10.4, 3], [15.0, 1], [18.2, 3],
+    [21.2, 0], [27.0, 4], [29.6, 1], [32.8, 3], [36.6, 3],
+  ],
+
   // Background crowd (never in the way): [x, d, faceDeg, pose]
   // pose: 'idle' | 'dance' | 'seat'
   decor: [

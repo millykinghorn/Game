@@ -5,8 +5,11 @@ A first-person runner for iPad. Level 1: get from the street, through the courty
 ## How to play
 - You run forward automatically.
 - Tap the **left** or **right** half of the screen to step one lane over.
+- Collect the hearts: your score is how many you're holding when you reach her. A restart puts them all back.
 - Bumping into someone or stepping in a spilled drink restarts the level.
 - On a laptop: ← / → (or A / D).
+- The speaker button, top right, turns the sound off and on.
+- Level 2: hold to drink, let go to stop, and try to split the G in as few pints as you can. After finishing level 1 once, you can go straight there from the title screen.
 
 ## Put it on GitHub Pages
 1. Create a new repository on your personal GitHub account (e.g. `across-the-bar`).
@@ -27,13 +30,17 @@ After uploading new files, open the game once while online; it fetches the lates
 ## Where things live
 | File | What it does |
 |---|---|
-| `js/level1.js` | **Level design:** speed, lanes, every obstacle, the background crowd and the ending message. Most tweaks happen here. |
+| `js/level1.js` | **Level design:** speed, lanes, every obstacle and heart, the background crowd and the ending message. Most tweaks happen here. |
 | `js/world.js` | Builds the courtyard and bar, the people, and her (`makeCharacter2`). |
 | `js/obstacles.js` | How obstacles move, throw drinks and collide. |
-| `js/main.js` | Game loop, tapping, camera, timer and ending. |
+| `js/hearts.js` | The hearts and picking them up. |
+| `js/sound.js` | Music and sound effects, all generated in code. |
+| `js/main.js` | Game loop, tapping, camera, score and ending. |
+| `level2.html`, `js/level2.js` | Level 2: split the G. The beer garden, camera and rules. |
+| `js/pint.js` | The pint glass, its label and the drink inside. |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline support and the Home Screen icon. |
 
 To change the ending message, edit `message` in `js/level1.js` (`\n` starts a new line).
 
 ## Testing shortcuts
-- `index.html?d=30` starts the run 30 m in (best times aren't saved for these runs).
+- `index.html?d=30` starts the run 30 m in (best scores aren't saved for these runs).

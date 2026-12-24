@@ -20,13 +20,13 @@ const W = LAYOUT.width / 2;
 const z = (d) => -d;
 
 // ---------- helpers ----------
-function mat(color, opts = {}) {
+export function mat(color, opts = {}) {
   return new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.85, metalness: 0, ...opts });
 }
 function glow(color) { return new THREE.MeshBasicMaterial({ color }); }
 
 // box spanning x0..x1, y0..y1, d0..d1
-function box(parent, x0, x1, y0, y1, d0, d1, material) {
+export function box(parent, x0, x1, y0, y1, d0, d1, material) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(d1 - d0)), material);
   m.position.set((x0 + x1) / 2, (y0 + y1) / 2, -(d0 + d1) / 2);
   parent.add(m);
