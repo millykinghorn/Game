@@ -37,6 +37,7 @@ try { const v = parseInt(localStorage.getItem('atb-dance-l5'), 10); if (v >= 0) 
 function showBest() {
   const txt = best !== null ? `Best score: ${best}` : '';
   $('best-title').textContent = txt; $('best-final').textContent = txt;
+  for (const id of ['skip', 'next']) $(id).classList.toggle('hidden', !(best >= TO_WIN));   // level 6 opens once you've won
 }
 const score = () => Math.round(100 * S.points / (song.NOTES.length * 2));
 

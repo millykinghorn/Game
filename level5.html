@@ -19,12 +19,13 @@
       <button id="continue">Continue</button>
     </div>
     <div class="card fade-in hidden" id="intro">
-      <p class="eyebrow">The final level</p>
+      <p class="eyebrow">Level 5</p>
       <h1>Margate Dance-Off</h1>
       <p>Tap each arrow as it lands on its outline at the bottom, in time with the music. Fill the bar past the heart to win.</p>
       <p>On a laptop, use the arrow keys, or D F J K. Turn the sound on!</p>
       <p class="best" id="best-title"></p>
       <button id="start">Start dancing</button>
+      <a id="skip" class="card-link hidden" href="level6.html">Go to level 6</a>
       <a class="card-link" href="level4.html">Back to level 4</a>
     </div>
   </div>
@@ -36,11 +37,12 @@
       <p id="text"></p>
       <p class="best" id="best-final"></p>
       <button id="again">Dance again</button>
+      <button id="next" class="hidden" onclick="location.href='level6.html'">Level 6</button>
       <a class="card-link" href="index.html">Back to level 1</a>
     </div>
   </div>
 
   <button id="mute" type="button">🔊</button>
-  <script type="module" src="js/level5.js"></script>
+  <script type="module" src="js/level5.js?6"></script>
 </body>
 </html>

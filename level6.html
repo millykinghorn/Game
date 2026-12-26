@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Across the Bar: Level 6</title>
+  <link rel="stylesheet" href="style.css?7">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud" class="hidden"><div id="clock"></div><div id="progress"><div id="progress-fill"></div><div id="progress-heart">♥</div></div></div>
+  <div id="popups"></div>
+  <div id="fade"></div>
+
+  <!-- title -->
+  <div id="title" class="screen">
+    <div class="card fade-in" id="story">
+      <p class="story" style="font-size: 19px">Now one last adventure in this virtual recreation,<br>of our favourite memory, an incredible sensation.<br>When you get to the top such beauty you'll see,<br>as I am lucky to witness every time you look at me.</p>
+      <button id="continue">Continue</button>
+    </div>
+    <div class="card fade-in hidden" id="intro">
+      <p class="eyebrow">The final level</p>
+      <h1>The Climb</h1>
+      <p>You bounce by yourself. Tap the left or right side of the screen to hop that way, and hold to go further.</p>
+      <p>Pale, cracked ledges crumble after one bounce. If you fall, you go back to the last campfire you lit.</p>
+      <p class="best" id="best-title"></p>
+      <button id="start">Start climbing</button>
+      <a class="card-link" href="level5.html">Back to level 5</a>
+    </div>
+  </div>
+
+  <!-- result, then the thank you -->
+  <div id="complete" class="screen hidden">
+    <div class="card fade-in" id="result">
+      <h1>You made it!</h1>
+      <p id="text"></p>
+      <p class="best" id="best-final"></p>
+      <button id="onward">Continue</button>
+    </div>
+    <div class="card fade-in hidden" id="thanks">
+      <p class="story" style="font-size: 18px">Thank you for playing, I hope you had fun.<br>This year is stuffed with memories, and even more still to come.<br>It's hard to pick some favourites, so in future you may find...<br>even more levels unlocked, but a life together is the ultimate prize.</p>
+      <button id="again">Climb again</button>
+      <a class="card-link" href="index.html">Back to level 1</a>
+    </div>
+  </div>
+
+  <button id="mute" type="button">🔊</button>
+  <script type="module" src="js/level6.js?4"></script>
+</body>
+</html>

@@ -13,6 +13,7 @@ A first-person runner for iPad. Level 1: get from the street, through the courty
 - Level 3: pull back and let go to take a penalty, or swipe towards the goal. Score 3 out of 5 to win. It opens once you've split the G.
 - Level 4: cook sausage stew and potato scones. Drag the ingredients in, in the order of the recipe, then flip the scones, before time runs out. It opens once you've won level 3.
 - Level 5: the dance mat. Tap each arrow (or use the arrow keys, or D F J K) as it lands on its outline, in time with the music. Score 60 to win. It opens once you've won level 4.
+- Level 6: the climb. Tap (or hold) the left or right side of the screen, or use ← / →, to bounce from ledge to ledge up to the picnic. It opens once you've won level 5.
 
 ## Put it on GitHub Pages
 1. Create a new repository on your personal GitHub account (e.g. `across-the-bar`).
@@ -47,6 +48,8 @@ After uploading new files, open the game once while online; it fetches the lates
 | `level5.html`, `js/level5.js` | Level 5: the dance mat. Scoring, timing and how fast the arrows fall. |
 | `js/song.js` | The song in level 5, and the dance steps (`DANCE`). |
 | `js/arcade.js` | The Margate arcade and the two dancers in level 5. |
+| `level6.html`, `js/level6.js` | Level 6: the climb. Its height, jumping, ledges and campfires. |
+| `js/hill.js` | The rock face, ledges, hilltop picnic and deer in level 6. |
 | `js/celebrate.js` | The floating hearts after a win. |
 | `js/garden.js` | The pub garden in level 2. |
 | `js/pint.js` | The pint glass, its label and the drink inside. |
