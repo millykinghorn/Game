@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Across the Bar: Level 5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud" class="hidden"><div id="progress"><div id="progress-fill"></div><div id="target">♥</div></div></div>
+  <div id="popups"></div>
+
+  <!-- title -->
+  <div id="title" class="screen">
+    <div class="card fade-in" id="story">
+      <p class="story">Now you're madly in love and it's time to celebrate. A weekend away to the best place in the world - Margate. Now give it your all and shake your ass, you'll need to dance your best or be a thing of the past!</p>
+      <button id="continue">Continue</button>
+    </div>
+    <div class="card fade-in hidden" id="intro">
+      <p class="eyebrow">The final level</p>
+      <h1>Margate Dance-Off</h1>
+      <p>Tap each arrow as it lands on its outline at the bottom, in time with the music. Fill the bar past the heart to win.</p>
+      <p>On a laptop, use the arrow keys, or D F J K. Turn the sound on!</p>
+      <p class="best" id="best-title"></p>
+      <button id="start">Start dancing</button>
+      <a class="card-link" href="level4.html">Back to level 4</a>
+    </div>
+  </div>
+
+  <!-- result -->
+  <div id="complete" class="screen hidden">
+    <div class="card">
+      <h1 id="head"></h1>
+      <p id="text"></p>
+      <p class="best" id="best-final"></p>
+      <button id="again">Dance again</button>
+      <a class="card-link" href="index.html">Back to level 1</a>
+    </div>
+  </div>
+
+  <button id="mute" type="button">🔊</button>
+  <script type="module" src="js/level5.js"></script>
+</body>
+</html>

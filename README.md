@@ -11,7 +11,8 @@ A first-person runner for iPad. Level 1: get from the street, through the courty
 - The speaker button, top right, turns the sound off and on.
 - Level 2: hold to drink, let go to stop, and try to split the G in as few pints as you can. After finishing level 1 once, you can go straight there from the title screen.
 - Level 3: pull back and let go to take a penalty, or swipe towards the goal. Score 3 out of 5 to win. It opens once you've split the G.
-- Level 4: drag the ingredients into the pan in the order of the recipe before time runs out. It opens once you've won level 3.
+- Level 4: cook sausage stew and potato scones. Drag the ingredients in, in the order of the recipe, then flip the scones, before time runs out. It opens once you've won level 3.
+- Level 5: the dance mat. Tap each arrow (or use the arrow keys, or D F J K) as it lands on its outline, in time with the music. Score 60 to win. It opens once you've won level 4.
 
 ## Put it on GitHub Pages
 1. Create a new repository on your personal GitHub account (e.g. `across-the-bar`).
@@ -41,8 +42,11 @@ After uploading new files, open the game once while online; it fetches the lates
 | `level2.html`, `js/level2.js` | Level 2: split the G. The camera, rules and her holding the pint. |
 | `level3.html`, `js/level3.js` | Level 3: penalties. Aiming, the keeper (`KEEPER`), the headache (`HEADACHE`) and how many goals you need (`TO_WIN`). |
 | `js/stadium.js` | The pitch, goal, crowd and ball in level 3. |
-| `level4.html`, `js/level4.js` | Level 4: the omelette. The recipe (`RECIPE`), time limit (`TIME`) and penalty. If you change them, update the card in `level4.html` too. |
-| `js/kitchen.js` | The kitchen, pan, bowls and food in level 4. |
+| `level4.html`, `js/level4.js` | Level 4: stew and scones. The recipe (`RECIPE`), time limit (`TIME`) and penalty. If you change them, update the card in `level4.html` too. |
+| `js/kitchen.js` | The kitchen, pot, griddle, bowls and food in level 4. |
+| `level5.html`, `js/level5.js` | Level 5: the dance mat. Scoring, timing and how fast the arrows fall. |
+| `js/song.js` | The song in level 5, and the dance steps (`DANCE`). |
+| `js/arcade.js` | The Margate arcade and the two dancers in level 5. |
 | `js/celebrate.js` | The floating hearts after a win. |
 | `js/garden.js` | The pub garden in level 2. |
 | `js/pint.js` | The pint glass, its label and the drink inside. |

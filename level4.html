@@ -21,17 +21,24 @@
     </div>
     <div class="card fade-in hidden" id="intro">
       <p class="eyebrow">Level 4</p>
-      <h1>The Omelette</h1>
+      <h1>Stew &amp; Scones</h1>
+      <p class="dish">Spicy sausage stew</p>
       <ol class="recipe">
-        <li>🧈 Butter <em>melt for 5 seconds</em></li>
-        <li>🧅 Onions and 🫑 bell pepper</li>
-        <li>🥚 Eggs <em>whisk them first</em></li>
-        <li>🧀 Cheese <em>melt for 5 seconds</em></li>
-        <li>🧂 Salt &amp; pepper</li>
+        <li>🌭 Sausages <em>brown for 5 seconds</em></li>
+        <li>🧅 Onion and 🧄 garlic</li>
+        <li>🍅 Tomatoes and 🫘 beans</li>
+        <li>🌶️ Spices &amp; stock <em>simmer for 5 seconds</em></li>
       </ol>
-      <p>Remember the order! Drag each bowl to the pan, and rub the egg bowl to whisk. You have 35 seconds, and mistakes cost 3.</p>
+      <p class="dish">Potato scones</p>
+      <ol class="recipe" start="5">
+        <li>🥔 Potatoes <em>mash them first</em></li>
+        <li>🌾 Flour and 🧈 butter</li>
+        <li>🔥 Fry <em>tap to flip when golden</em></li>
+      </ol>
+      <p>Remember the order! Drag each bowl in, and rub the potatoes to mash. You have 50 seconds, and mistakes cost 3.</p>
       <p class="best" id="best-title"></p>
       <button id="start">Start cooking</button>
+      <a id="skip" class="card-link hidden" href="level5.html">Go to level 5</a>
       <a class="card-link" href="level3.html">Back to level 3</a>
     </div>
   </div>
@@ -43,6 +50,7 @@
       <p id="text"></p>
       <p class="best" id="best-final"></p>
       <button id="again">Cook again</button>
+      <button id="next" class="hidden" onclick="location.href='level5.html'">Level 5</button>
       <a class="card-link" href="index.html">Back to level 1</a>
     </div>
   </div>

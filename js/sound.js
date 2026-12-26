@@ -8,6 +8,7 @@ let ctx = null, master, music, filter, noise, next = 0, n = 0;
 let muted = false;
 try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) { /* storage unavailable */ }
 
+export const output = () => (ctx ? { ctx, master, noise } : null);   // for song.js
 export const isMuted = () => muted;
 export function toggleMute() {
   muted = !muted;
